@@ -1,0 +1,46 @@
+{
+  "name": "mygetaround",
+  "private": true,
+  "description": "Location de voitures en ligne pour Centre Auto Provence",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,magenta \"npm run dev -w @mygetaround/api\" \"npm run dev -w @mygetaround/web\"",
+    "build": "npm run build -w @mygetaround/api && npm run build -w @mygetaround/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run test --workspaces --if-present",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test",
+    "postinstall": "npm run db:generate -w @mygetaround/api"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "concurrently": "^10.0.7",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "allowScripts": {
+    "prisma@7.10.1": true,
+    "@prisma/engines@7.10.1": true,
+    "esbuild@0.28.2": true
+  },
+  "overrides": {
+    "effect": "^3.22.5"
+  }
+}

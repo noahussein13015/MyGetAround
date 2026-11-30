@@ -1,0 +1,16 @@
+{
+  "name": "@mygetaround/shared",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Types et schémas Zod partagés entre l'API et le front",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

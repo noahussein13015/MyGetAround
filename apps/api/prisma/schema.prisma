@@ -1,0 +1,11 @@
+// Schéma de la base de données.
+// Les modèles (User, Car, Booking...) sont ajoutés étape par étape, voir README.md.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
