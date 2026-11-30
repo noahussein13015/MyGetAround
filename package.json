@@ -7,22 +7,24 @@
     "node": ">=24"
   },
   "workspaces": [
-    "apps/*",
-    "packages/*"
+    "backend",
+    "frontend"
   ],
   "scripts": {
-    "dev": "concurrently -n api,web -c blue,magenta \"npm run dev -w @mygetaround/api\" \"npm run dev -w @mygetaround/web\"",
-    "build": "npm run build -w @mygetaround/api && npm run build -w @mygetaround/web",
-    "typecheck": "npm run typecheck --workspaces --if-present",
+    "dev": "concurrently -n backend,frontend -c blue,magenta \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test",
+    "test": "npm run test -w backend",
+    "typecheck": "npm run typecheck -w backend && npm run typecheck -w frontend",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "npm run test --workspaces --if-present",
     "db:up": "docker compose up -d db",
     "db:down": "docker compose down",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test",
-    "postinstall": "npm run db:generate -w @mygetaround/api"
+    "db:migrate": "npm run db:migrate -w backend",
+    "db:studio": "npm run db:studio -w backend",
+    "postinstall": "npm run db:generate -w backend"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

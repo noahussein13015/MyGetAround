@@ -18,6 +18,7 @@ La feuille de route (étapes et cases à cocher) est dans le [README](../README.
 ## État actuel
 
 - **Étape 1 — Setup : terminée** → [fonctionnalites/01-setup.md](fonctionnalites/01-setup.md)
+- Architecture simplifiée (`backend/` MVC + `frontend/`) → [02-architecture.md](02-architecture.md)
 - Prochaine étape : **Étape 2 — Authentification**
 
 ## Règle de mise à jour (à respecter à chaque fonctionnalité)

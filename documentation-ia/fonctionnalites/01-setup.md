@@ -6,7 +6,7 @@ Poser des fondations propres, sécurisées et testées sur lesquelles toutes les
 
 ## Ce qui a été fait
 
-- Monorepo npm workspaces : `apps/api`, `apps/web`, `packages/shared`.
+- Deux projets reliés par les npm workspaces : `backend/` (API) et `frontend/` (site). Architecture simplifiée le 2026-11-30 (voir `04-decisions.md`).
 - Outillage commun : TypeScript strict, ESLint (typescript-eslint strict + react-hooks), Prettier, EditorConfig, `.gitattributes` (fins de ligne LF).
 - PostgreSQL local via `docker-compose.yml` (port lié à `127.0.0.1` uniquement).
 - **API** Express 5 :
@@ -17,17 +17,17 @@ Poser des fondations propres, sécurisées et testées sur lesquelles toutes les
   - arrêt propre sur SIGTERM/SIGINT ;
   - route de santé `GET /api/health`.
 - **Prisma 7** configuré (schéma vide, les modèles arrivent à l'étape 2+).
-- **Front** React 19 + Vite + Tailwind 4 + React Router (pages en lazy) + TanStack Query ; client API qui valide les réponses avec Zod ; mise en page mobile-first ; indicateur « Serveur connecté ».
+- **Front** React 19 + Vite + Tailwind 4 + React Router + TanStack Query ; fonctions d'appel à l'API dans `services/api.ts` ; mise en page mobile-first ; indicateur « Serveur connecté ».
 
 ## Fichiers clés
 
-- `apps/api/src/app.ts` — assemblage des middlewares
-- `apps/api/src/config/env.ts` — variables d'environnement
-- `apps/api/src/middlewares/error-handler.ts` — format des erreurs
-- `apps/api/src/modules/health/health.routes.ts`
-- `apps/web/src/lib/api-client.ts` — accès à l'API
-- `apps/web/src/app/router.tsx` — routes
-- `packages/shared/src/api/*` — contrats partagés
+- `backend/src/app.ts` — assemblage des middlewares
+- `backend/src/config/env.ts` — variables d'environnement
+- `backend/src/middlewares/errorHandler.ts` — format des erreurs
+- `backend/src/routes/healthRoutes.ts` + `backend/src/controllers/healthController.ts`
+- `frontend/src/services/api.ts` — accès à l'API
+- `frontend/src/App.tsx` — routes
+- `frontend/src/types/api.ts` — types des réponses
 
 ## Routes API
 
@@ -37,7 +37,7 @@ Poser des fondations propres, sécurisées et testées sur lesquelles toutes les
 
 ## Tests
 
-`apps/api/src/app.test.ts` (6 tests) : santé OK / base KO, en-têtes de sécurité, `x-powered-by` masqué, 404 au format standard, JSON invalide → 400, CORS limité aux origines configurées.
+`backend/tests/app.test.ts` (6 tests) : santé OK / base KO, en-têtes de sécurité, `x-powered-by` masqué, 404 au format standard, JSON invalide → 400, CORS limité aux origines configurées.
 
 ## Vérifié
 
@@ -50,4 +50,4 @@ Poser des fondations propres, sécurisées et testées sur lesquelles toutes les
 
 - Pas encore de modèles Prisma ni de migration (étape 2).
 - En-têtes de sécurité du **front** (CSP, HSTS...) à configurer chez l'hébergeur au déploiement (étape 8).
-- Le chunk `HomePage` embarque Zod (~27 kB gzip) ; acceptable car Zod servira aux formulaires.
+- Bundle front : ~93 kB gzip en une seule fois ; passer les pages en `React.lazy` quand l'espace admin arrivera.

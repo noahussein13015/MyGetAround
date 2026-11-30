@@ -7,7 +7,7 @@ build/
 *.tsbuildinfo
 
 # Client Prisma généré
-apps/api/src/generated/
+backend/src/generated/
 
 # Variables d'environnement (ne jamais commiter de secrets)
 .env

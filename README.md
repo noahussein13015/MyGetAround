@@ -4,20 +4,6 @@ Plateforme de location de véhicules utilisable depuis un téléphone : le clien
 
 Un véhicule réservé n'est plus disponible pour les autres clients sur la période concernée, et ce jusqu'à sa restitution validée par l'admin.
 
-## Démarrage rapide
-
-Prérequis : Node.js 24+, Docker Desktop.
-
-```bash
-npm install
-cp apps/api/.env.example apps/api/.env
-npm run db:up
-npm run dev        # API : http://localhost:3000 — Site : http://localhost:5173
-```
-
-Toutes les commandes : [documentation-ia/05-commandes.md](documentation-ia/05-commandes.md).
-Documentation détaillée (but, architecture, conventions, fonctionnalités) : [documentation-ia/](documentation-ia/README.md).
-
 ---
 
 ## 1. Stratégie : web d'abord, mobile ensuite
@@ -44,13 +30,11 @@ Documentation détaillée (but, architecture, conventions, fonctionnalités) : [
 
 > Alternatives à Express si besoin plus tard : Fastify (plus rapide, validation intégrée), NestJS (plus structuré), Hono (léger).
 
-### Structure du dépôt (monorepo)
+### Structure du dépôt
 
 ```
-/apps/api          API Express + Prisma
-/apps/web          Site React (espace client + espace admin)
-/apps/mobile       (plus tard) App Expo
-/packages/shared   Types et schémas Zod communs
+/backend    API Express + Prisma (routes → controllers → services)
+/frontend   Site React (espace client + espace admin)
 ```
 
 ---
@@ -128,10 +112,10 @@ PENDING_PAYMENT ──paiement OK──▶ CONFIRMED ──départ validé──
 
 ### Étape 1 — Setup
 
-- [x] Monorepo (`apps/api`, `apps/web`, `packages/shared`)
-- [x] API Express + TypeScript, Prisma + PostgreSQL
-- [x] Front React + Vite + Tailwind
-- [x] ESLint / Prettier, `.env.example`
+- [ ] Dossiers `backend/` et `frontend/` (npm workspaces)
+- [ ] API Express + TypeScript, Prisma + PostgreSQL
+- [ ] Front React + Vite + Tailwind
+- [ ] ESLint / Prettier, `.env.example`
 
 ### Étape 2 — Authentification
 
